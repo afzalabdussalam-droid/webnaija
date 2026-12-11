@@ -196,7 +196,8 @@
       <h2 id="project-dialog-title">Tell us about your <em>project.</em></h2>
       <p class="project-dialog-intro">A short project brief helps Lumora understand what you need. Optional fields can be skipped.</p>
       <div class="project-progress"><span id="project-step-label">Step 1 of 6 · Business</span><div class="project-progress-track"><span id="project-progress-fill"></span></div></div>
-      <form class="project-form" id="project-form" novalidate>
+      <form class="project-form" id="project-form" action="https://formspree.io/f/mbgyrykb" method="POST" novalidate>
+        <input type="hidden" name="_subject" value="New Lumora Creative website enquiry">
         <section class="project-step" data-step="0" aria-label="Business details">
           <h3>Tell us about your business</h3>
           <div class="project-form-grid"><label>Business name<input name="business" autocomplete="organization" required></label><label>Industry<input name="industry" placeholder="e.g. construction, retail" required></label></div>
@@ -236,8 +237,14 @@
           <dl id="project-review-list"></dl>
         </section>
         <div class="project-form-actions"><button class="button button-secondary project-back" type="button" id="project-back" hidden>Back</button><button class="button button-primary project-next" type="button" id="project-next">Continue <span aria-hidden="true">→</span></button><button class="button button-primary project-send" type="submit" id="project-send" hidden>Prepare Enquiry <span aria-hidden="true">↗</span></button></div>
-        <p class="project-form-note" aria-live="polite">Your completed brief will open in your email app, addressed to Lumora.</p>
+        <p class="project-form-note" aria-live="polite">Your details will be sent securely to Lumora.</p>
       </form>
+      <section class="project-success" id="project-success" aria-labelledby="project-success-title" tabindex="-1" hidden>
+        <span class="project-success-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="m12 25 8 8 17-18"/></svg></span>
+        <h3 id="project-success-title">Thank you for reaching out!</h3>
+        <p>Your project details have been sent. I’ll review your brief and get back to you soon.</p>
+        <button class="button button-primary" type="button" data-project-close>Done</button>
+      </section>
     </section>
   </div>
   <aside class="chat-widget" aria-label="Lumora chat assistant">
@@ -349,30 +356,75 @@
       document.body.classList.remove('project-form-open');
       if (projectTrigger) projectTrigger.focus();
     };
+    const projectSuccess = document.querySelector('#project-success');
+    const projectDialog = projectModal.querySelector('.project-dialog');
+    const resetProjectForm = () => {
+      projectForm.reset();
+      projectForm.hidden = false;
+      projectSuccess.hidden = true;
+      projectDialog.classList.remove('is-success');
+      const note = projectForm.querySelector('.project-form-note');
+      note.textContent = 'Your details will be sent securely to Lumora.';
+      note.classList.remove('is-error');
+      const existingSite = document.querySelector('#existing-site-field');
+      existingSite.hidden = true;
+      existingSite.querySelector('input').required = false;
+      renderProjectStep(0);
+    };
+    const openProjectForm = (trigger = null) => {
+      projectTrigger = trigger;
+      resetProjectForm();
+      projectModal.hidden = false;
+      document.body.classList.add('project-form-open');
+      window.setTimeout(() => projectForm.querySelector('[name="business"]').focus(), 0);
+    };
     document.querySelectorAll('a[href="#project-form"]').forEach((link) => link.addEventListener('click', (event) => {
       event.preventDefault();
-      projectTrigger = link;
-      projectModal.hidden = false;
-      document.body.classList.add('project-form-open');
-      renderProjectStep(0);
-      projectForm.querySelector('[name="business"]').focus();
+      openProjectForm(link);
     }));
     if (new URLSearchParams(window.location.search).get('start') === 'project') {
-      projectModal.hidden = false;
-      document.body.classList.add('project-form-open');
-      renderProjectStep(0);
-      window.setTimeout(() => projectForm.querySelector('[name="business"]').focus(), 0);
-      window.history.replaceState(null, '', window.location.pathname);
+      openProjectForm();
+      window.history.replaceState(null, '', window.location.pathname + window.location.hash);
     }
     projectModal.querySelectorAll('[data-project-close]').forEach((button) => button.addEventListener('click', closeProjectForm));
     document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !projectModal.hidden) closeProjectForm(); });
-    projectForm.addEventListener('submit', (event) => {
+    projectForm.addEventListener('submit', async (event) => {
       event.preventDefault();
-      const fields = new FormData(event.currentTarget);
-      const subject = `Website project enquiry — ${fields.get('business')}`;
-      const body = [...fields.entries()].filter(([, value]) => String(value).trim()).map(([key, value]) => `${key.replace(/([A-Z])/g, ' $1').replace(/^./, (letter) => letter.toUpperCase())}: ${value}`).join('\n');
-      window.location.href = `mailto:afzalabdussalam@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      projectModal.querySelector('.project-form-note').textContent = 'Your email app should open with the enquiry ready to send. If it does not, email afzalabdussalam@gmail.com.';
+      if (currentProjectStep < projectSteps.length - 1) {
+        const activePanel = projectSteps[currentProjectStep];
+        const invalid = activePanel.querySelector(':required:invalid');
+        if (invalid) { invalid.reportValidity(); return; }
+        renderProjectStep(currentProjectStep + 1);
+        return;
+      }
+      const submitLabel = projectSend.innerHTML;
+      const note = projectForm.querySelector('.project-form-note');
+      projectSend.disabled = true;
+      projectSend.textContent = 'Sending…';
+      note.textContent = 'Sending your project details…';
+      note.classList.remove('is-error');
+      try {
+        const response = await fetch(projectForm.action, {
+          method: 'POST',
+          body: new FormData(projectForm),
+          headers: { Accept: 'application/json' }
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          const details = Array.isArray(result.errors) ? result.errors.map((item) => item.message).filter(Boolean).join(' ') : '';
+          throw new Error(details || result.error || 'Your message could not be sent. Please try again.');
+        }
+        projectDialog.classList.add('is-success');
+        projectForm.hidden = true;
+        projectSuccess.hidden = false;
+        projectSuccess.focus();
+      } catch (error) {
+        note.textContent = error.message || 'A connection issue stopped the submission. Please try again.';
+        note.classList.add('is-error');
+      } finally {
+        projectSend.disabled = false;
+        projectSend.innerHTML = submitLabel;
+      }
     });
     const siteHeader = document.querySelector('.site-header');
     let scrollTicking = false;
