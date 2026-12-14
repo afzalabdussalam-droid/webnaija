@@ -7,6 +7,7 @@
   <title>Lumora Creative — Digital Studio</title>
   <link rel="icon" type="image/png" href="./lumora-favicon.png">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@23.3.2/build/css/intlTelInput.css">
 </head>
 <body>
   <header class="site-header">
@@ -195,7 +196,7 @@
       <p class="section-eyebrow"><span></span> Start a Project</p>
       <h2 id="project-dialog-title">Tell us about your <em>project.</em></h2>
       <p class="project-dialog-intro">A short project brief helps Lumora understand what you need. Optional fields can be skipped.</p>
-      <div class="project-progress"><span id="project-step-label">Step 1 of 6 · Business</span><div class="project-progress-track"><span id="project-progress-fill"></span></div></div>
+      <div class="project-progress"><span id="project-step-label">Business details</span><div class="project-progress-track" role="progressbar" aria-label="Project brief progress" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1"><span id="project-progress-fill"></span></div></div>
       <form class="project-form" id="project-form" action="https://formspree.io/f/mbgyrykb" method="POST" novalidate>
         <input type="hidden" name="_subject" value="New Lumora Creative website enquiry">
         <section class="project-step" data-step="0" aria-label="Business details">
@@ -218,33 +219,27 @@
           <label>Websites or styles you like<input name="inspiration" type="url" placeholder="Paste a link (optional)"></label>
           <label>What do you like about them?<textarea name="styleNotes" rows="3" placeholder="Optional"></textarea></label>
         </section>
-        <section class="project-step" data-step="3" aria-label="Project logistics" hidden>
-          <h3>Existing site and project timing</h3>
+        <section class="project-step" data-step="3" aria-label="Website details" hidden>
+          <h3>Existing website and integrations</h3>
           <label>Do you currently have a website?<select name="hasWebsite" id="has-website"><option value="No">No</option><option value="Yes">Yes</option></select></label>
           <label id="existing-site-field" hidden>Current website URL<input name="websiteUrl" type="url" placeholder="https://example.com"></label>
           <label>Integrations or tools to connect<textarea name="integrations" rows="3" placeholder="e.g. WhatsApp, booking platform, payments, CRM"></textarea></label>
+        </section>
+        <section class="project-step" data-step="4" aria-label="Budget and timing" hidden>
+          <h3>Budget and timing</h3>
           <div class="project-form-grid"><label>Approximate budget<select name="budget"><option value="">Prefer not to say</option><option>Under ₦250,000</option><option>₦250,000–₦500,000</option><option>₦500,000–₦1,000,000</option><option>Over ₦1,000,000</option><option>Need advice</option></select></label><label>Ideal launch date<input name="launchDate" type="date"></label></div>
         </section>
-        <section class="project-step" data-step="4" aria-label="Your contact details" hidden>
+        <section class="project-step" data-step="5" aria-label="Your contact details" hidden>
           <h3>How can Lumora reach you?</h3>
           <div class="project-form-grid"><label>Your name<input name="name" autocomplete="name" required></label><label>Your email<input name="email" type="email" autocomplete="email" required></label></div>
-          <div class="project-form-grid"><label>Phone or WhatsApp<input name="phone" type="tel" autocomplete="tel"></label><label>Preferred contact<select name="preferredContact"><option>Email</option><option>Phone</option><option>WhatsApp</option></select></label></div>
+          <label>Phone or WhatsApp<input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="phone-hint" required></label>
+          <p class="phone-hint" id="phone-hint">We will only use this to reply to your project. No spam.</p>
+          <label>Preferred contact<select name="preferredContact"><option>whatsapp</option><option>Phone</option><option>email</option></select></label>
           <label>Anything else Lumora should know?<textarea name="extraNotes" rows="3"></textarea></label>
         </section>
-        <section class="project-step project-review" data-step="5" aria-label="Review your project brief" hidden>
-          <h3>Review your project brief</h3>
-          <p>Check the details below before preparing your email.</p>
-          <dl id="project-review-list"></dl>
-        </section>
-        <div class="project-form-actions"><button class="button button-secondary project-back" type="button" id="project-back" hidden>Back</button><button class="button button-primary project-next" type="button" id="project-next">Continue <span aria-hidden="true">→</span></button><button class="button button-primary project-send" type="submit" id="project-send" hidden>Prepare Enquiry <span aria-hidden="true">↗</span></button></div>
+        <div class="project-form-actions"><button class="button button-secondary project-back" type="button" id="project-back" hidden>Back</button><button class="button button-primary project-next" type="button" id="project-next">Continue <span aria-hidden="true">→</span></button><button class="button button-primary project-send" type="submit" id="project-send" hidden>Send Project Brief <span aria-hidden="true">↗</span></button></div>
         <p class="project-form-note" aria-live="polite">Your details will be sent securely to Lumora.</p>
       </form>
-      <section class="project-success" id="project-success" aria-labelledby="project-success-title" tabindex="-1" hidden>
-        <img class="project-success-icon" src="success-badge.png" alt="Submission successful">
-        <h3 id="project-success-title">Thank you for reaching out!</h3>
-        <p>Your project details have been sent. I’ll review your brief and get back to you soon.</p>
-        <button class="button button-primary" type="button" data-project-close>Done</button>
-      </section>
     </section>
   </div>
   <aside class="chat-widget" aria-label="Lumora chat assistant">
@@ -258,6 +253,33 @@
     <button class="chat-launcher" type="button" aria-expanded="false" aria-controls="chat-panel"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M27 15a11 11 0 0 1-11 11 12 12 0 0 1-5-.9L4 27l2-6a11 11 0 1 1 21-6Z"/><circle cx="11" cy="15" r="1"/><circle cx="16" cy="15" r="1"/><circle cx="21" cy="15" r="1"/></svg><span>Chat with us</span></button>
   </aside>
   <div class="page-loader" aria-hidden="true"><span class="loader-mark">Lumora<span>.</span></span><span class="loader-ring"></span></div>
+  <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@23.3.2/build/js/intlTelInput.min.js"></script>
+  <script>
+    const phoneInput = document.querySelector('#phone');
+    const browserCountry = (() => {
+      for (const locale of navigator.languages?.length ? navigator.languages : [navigator.language]) {
+        try {
+          const region = new Intl.Locale(locale).region?.toLowerCase();
+          if (region && /^[a-z]{2}$/.test(region)) return region;
+        } catch (_) {}
+      }
+      return 'ng';
+    })();
+    const phonePicker = window.intlTelInput(phoneInput, {
+      initialCountry: 'auto',
+      geoIpLookup: (success) => {
+        fetch('https://ipapi.co/json/')
+          .then((response) => response.ok ? response.json() : Promise.reject())
+          .then((location) => success(location.country_code?.toLowerCase() || browserCountry))
+          .catch(() => success(browserCountry));
+      },
+      preferredCountries: ['ng'],
+      separateDialCode: true,
+      nationalMode: true,
+      dropdownContainer: document.body,
+      utilsScript: 'https://cdn.jsdelivr.net/npm/intl-tel-input@23.3.2/build/js/utils.js'
+    });
+  </script>
   <script src="cookie-consent.js"></script>
   <script>
     const chatPanel = document.querySelector('#chat-panel');
@@ -307,43 +329,30 @@
     const projectSteps = [...projectForm.querySelectorAll('.project-step')];
     const projectStepLabel = document.querySelector('#project-step-label');
     const projectProgressFill = document.querySelector('#project-progress-fill');
+    const projectProgressTrack = document.querySelector('.project-progress-track');
     const projectBack = document.querySelector('#project-back');
     const projectNext = document.querySelector('#project-next');
     const projectSend = document.querySelector('#project-send');
     let currentProjectStep = 0;
+    let projectFormDirty = false;
+    projectForm.addEventListener('input', () => { projectFormDirty = true; });
+    projectForm.addEventListener('change', () => { projectFormDirty = true; });
     const renderProjectStep = (step) => {
       currentProjectStep = step;
       projectSteps.forEach((panel, index) => { panel.hidden = index !== step; });
       projectBack.hidden = step === 0;
       projectNext.hidden = step === projectSteps.length - 1;
       projectSend.hidden = step !== projectSteps.length - 1;
-      projectStepLabel.textContent = step === projectSteps.length - 1 ? 'Review your brief' : `Step ${step + 1} of ${projectSteps.length} · ${['Business','Website needs','Brand & content','Project logistics','Contact details'][step]}`;
+      projectStepLabel.textContent = ['Business details','Website needs','Brand & content','Website details','Budget & timing','Contact details'][step];
       projectProgressFill.style.width = `${((step + 1) / projectSteps.length) * 100}%`;
-      if (step === projectSteps.length - 1) buildProjectReview();
-    };
-    const buildProjectReview = () => {
-      const data = new FormData(projectForm);
-      const labels = { business:'Business', industry:'Industry', businessDescription:'About the business', audience:'Ideal customers', projectType:'Project type', goals:'Website goals', pages:'Expected pages', features:'Features', brandReady:'Brand assets', copyReady:'Copy readiness', assetsReady:'Photos/content', inspiration:'Inspiration link', styleNotes:'Style notes', hasWebsite:'Existing website?', websiteUrl:'Current website URL', integrations:'Integrations', budget:'Budget', launchDate:'Ideal launch date', name:'Name', email:'Email', phone:'Phone / WhatsApp', preferredContact:'Preferred contact', extraNotes:'Additional notes' };
-      const review = document.querySelector('#project-review-list');
-      review.replaceChildren();
-      const seen = new Set();
-      for (const [key, value] of data.entries()) {
-        if (seen.has(key)) continue;
-        seen.add(key);
-        const values = data.getAll(key).filter(Boolean);
-        if (!values.length) continue;
-        const term = document.createElement('dt');
-        const description = document.createElement('dd');
-        term.textContent = labels[key] || key;
-        description.textContent = values.join(', ');
-        review.append(term, description);
-      }
+      projectProgressTrack.setAttribute('aria-valuenow', String(step + 1));
     };
     document.querySelector('#has-website').addEventListener('change', (event) => {
       const existingSite = document.querySelector('#existing-site-field');
       existingSite.hidden = event.target.value !== 'Yes';
       existingSite.querySelector('input').required = event.target.value === 'Yes';
     });
+    const phoneField = projectForm.querySelector('[name="phone"]');
     projectNext.addEventListener('click', () => {
       const activePanel = projectSteps[currentProjectStep];
       const invalid = activePanel.querySelector(':required:invalid');
@@ -356,13 +365,15 @@
       document.body.classList.remove('project-form-open');
       if (projectTrigger) projectTrigger.focus();
     };
-    const projectSuccess = document.querySelector('#project-success');
-    const projectDialog = projectModal.querySelector('.project-dialog');
+    const requestProjectClose = () => {
+      if (projectFormDirty && !window.confirm('Are you sure? Your progress will be lost.')) return;
+      closeProjectForm();
+    };
     const resetProjectForm = () => {
       projectForm.reset();
+      phonePicker.setCountry(browserCountry);
+      projectFormDirty = false;
       projectForm.hidden = false;
-      projectSuccess.hidden = true;
-      projectDialog.classList.remove('is-success');
       const note = projectForm.querySelector('.project-form-note');
       note.textContent = 'Your details will be sent securely to Lumora.';
       note.classList.remove('is-error');
@@ -386,8 +397,8 @@
       openProjectForm();
       window.history.replaceState(null, '', window.location.pathname + window.location.hash);
     }
-    projectModal.querySelectorAll('[data-project-close]').forEach((button) => button.addEventListener('click', closeProjectForm));
-    document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !projectModal.hidden) closeProjectForm(); });
+    projectModal.querySelectorAll('[data-project-close]').forEach((button) => button.addEventListener('click', requestProjectClose));
+    document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !projectModal.hidden) requestProjectClose(); });
     projectForm.addEventListener('submit', async (event) => {
       event.preventDefault();
       if (currentProjectStep < projectSteps.length - 1) {
@@ -404,9 +415,18 @@
       note.textContent = 'Sending your project details…';
       note.classList.remove('is-error');
       try {
+        const payload = new FormData(projectForm);
+        await phonePicker.promise;
+        if (!phonePicker.isValidNumber()) {
+          phoneField.setCustomValidity('Enter a valid phone number for the selected country.');
+          phoneField.reportValidity();
+          phoneField.setCustomValidity('');
+          throw new Error('Please check your phone or WhatsApp number and try again.');
+        }
+        payload.set('phone', phonePicker.getNumber());
         const response = await fetch(projectForm.action, {
           method: 'POST',
-          body: new FormData(projectForm),
+          body: payload,
           headers: { Accept: 'application/json' }
         });
         const result = await response.json().catch(() => ({}));
@@ -414,10 +434,7 @@
           const details = Array.isArray(result.errors) ? result.errors.map((item) => item.message).filter(Boolean).join(' ') : '';
           throw new Error(details || result.error || 'Your message could not be sent. Please try again.');
         }
-        projectDialog.classList.add('is-success');
-        projectForm.hidden = true;
-        projectSuccess.hidden = false;
-        projectSuccess.focus();
+        window.location.assign('thank-you.html');
       } catch (error) {
         note.textContent = error.message || 'A connection issue stopped the submission. Please try again.';
         note.classList.add('is-error');
