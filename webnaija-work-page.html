@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width,initial-scale=1" name="viewport"/>
+    <meta name="description" content="Selected websites designed and built by Webnaja for businesses across different industries.">
+    <title>Webnaja — Work</title>
+    <link rel="stylesheet" href="webnaija-work-page.css">
+    <link rel="icon" type="image/png" href="./webnaija-favicon.png">
+    </head>
+    <body>
+        <div class="page-loader" aria-hidden="true">
+ <span class="loader-mark">
+ <span class="code-char c1">&lt;</span>
+ <span class="code-char c2">/</span>
+ <span class="code-char c3">&gt;</span>
+ </span>
+</div>
+      <div id="top">
+          <section class="intro">
+          <nav class="top-nav wrap" aria-label="Main klnavigation">
+          <a class="brand" href="#top">webnaija</a>
+      <div class="nav-links">
+            <a href="./index.html">Home</a>
+      </div>
+          </nav>
+          <div class="wrap intro-grid">
+          <div>
+            <div class="eyebrow">Our Work</div>
+            <h1>Selected<br/><span>Digital Experiences</span>
+            </h1>
+            <p>A showcase of websites we have designed and built for businesses across different industries.</p>
+            <div class="hero-actions">
+              <a class="hero-primary" href="#work">Explore Projects</a>
+              <a class="hero-secondary" href="index.html?start=project">Start a Project</a>
+        </div>
+        </div>
+          <div aria-label="Blue and white 3D illustration of layered website interfaces" class="visual"><img alt="Layered website interface windows in Webnaja blue and white" class="intro-art" src="intro-art.webp"/>
+        </div>
+        </div>
+        </div>
+</section>
+<section class="work" id="work">
+    <div class="wrap">
+        <div class="section-head">
+            <div>
+                <div class="eyebrow">Selected projects</div>
+                <h2>Built with purpose.<br/>Made to make an impact.</h2>
+            </div><p>Every project starts with a business goal. Explore a couple of the digital experiences we've brought to life.</p>
+        </div>
+        <div class="project-stack">
+<article class="project">
+    <div class="shot"><img alt="Funseka website project screenshot" src="./Funseka.png"/>
+    </div>
+    <div class="project-copy">
+        <div>
+            <div class="number">01 / FEATURED PROJECT</div>
+            <h3>Funseka</h3>
+            <div class="meta">Logistics · Website Design &amp; Development</div>
+            <p>A clear, confident digital presence designed to help visitors understand the service and take the next step.</p>
+            <a class="link" href="https://funsake-logistics.pages.dev/" rel="noreferrer" target="_blank">Explore project</a></div>
+        </div>
+</article>
+<article class="project">
+    <div class="shot">
+        <img alt="Kora Build website project screenshot" src="./kora build.png"/></div>
+        <div class="project-copy">
+            <div>
+                <div class="number">02 / FEATURED PROJECT</div>
+                <h3>Kora Build</h3>
+                <div class="meta">Construction · Website Design &amp; Development</div>
+                <p>A polished online presence that gives a construction brand room to present its work and build trust with prospective clients.</p>
+                <a class="link" href="https://kora-build.pages.dev/" rel="noreferrer" target="_blank">Explore project</a>
+            </div>
+        </div>
+</article>
+        </div>
+</div>
+</section>
+<section class="meaning" id="meaning">
+    <div class="wrap meaning-grid">
+        <div class="meaning-copy">
+            <div class="eyebrow">Beyond the screen</div>
+            <h2>More than just<br/><span>a website.</span></h2>
+            <p>A good website should do more than look impressive. It should make a business easier to understand, easier to trust, and easier to choose.</p>
+            <p>That is the thinking behind every Webnaja project: clear messaging, considered design, and purposeful experiences that support real business goals.</p>
+        </div>
+        <div class="principles">
+            <div class="principle">
+                <span>01</span>
+                <div>
+                    <h3>Clarity first</h3>
+                    <p>Make the value obvious and the next step easy to find.</p>
+                </div>
+            </div>
+            <div class="principle">
+                <span>02</span>
+                <div>
+                    <h3>Built for credibility</h3>
+                    <p>Bring the right details together in a way that earns confidence.</p>
+                </div>
+            </div>
+            <div class="principle">
+                <span>03</span>
+                <div>
+                    <h3>Designed with purpose</h3>
+                    <p>Every element has a role in the experience and the business behind it.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="contact" id="contact">
+    <div class="wrap contact-inner">
+        <div class="eyebrow">Let’s build together</div>
+        <h2>Start a Project</h2>
+        <p>Have an idea or a business goal? Let’s turn it into a modern, high-performing website that gets results.</p>
+        <div class="project-actions">
+            <a class="project-primary" href="tel:+2349017580961">contact us</a>
+            <a class="project-secondary" href="./index.html?start=project">start a project</a>
+        </div>
+    </div>
+    <div aria-hidden="true" class="contact-orb"></div>
+</section>
+<footer class="site-footer"><div class="wrap footer-inner"><a class="brand-logo-simple brand-logo-footer" href="#home">WebNaija</a></a><span>Thoughtful digital experiences.</span><span>© 2026 WebNaija</span></div></footer>
+</div>
+<script>
+    window.addEventListener('load', () => document.body.classList.add('page-ready'), { once: true });
+  const cards = document.querySelectorAll('.project-stack .project');
+
+  function updateStack() {
+    cards.forEach((card, i) => {
+      if (i === cards.length - 1) return; // last card doesn't shrink
+
+      const rect = card.getBoundingClientRect();
+      const next = cards[i + 1].getBoundingClientRect();
+
+      // How much the next card is covering this one
+      const cover = Math.min(Math.max((window.innerHeight - next.top) / window.innerHeight, 0), 1);
+
+      // Shrink from 1 to 0.94 as it gets covered
+      const scale = 1 - (cover * 0.06);
+      card.style.transform = `scale(${scale})`;
+      card.style.transformOrigin = 'center top';
+    });
+  }
+
+  window.addEventListener('scroll', updateStack, { passive: true });
+  window.addEventListener('resize', updateStack);
+  updateStack();
+  window.addEventListener('load', () => document.body.classList.add('page-ready'), { once: true });
+ window.addEventListener('load', () => {
+ setTimeout(() => document.body.classList.add('page-ready'), 1900);
+ });
+ // Safety: hide loader even if load is slow
+ setTimeout(() => document.body.classList.add('page-ready'), 3500);
+</script>
+</body>
+</html>
