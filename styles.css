@@ -598,8 +598,9 @@ h1 em { color: var(--blue); font-style: normal; white-space: nowrap; }
 .card-icon svg, .faq-benefit-icon svg { transition: transform .25s ease; }
 .service-card:hover .card-icon svg, .faq-benefits > div:hover .faq-benefit-icon svg { transform: scale(1.08) rotate(-4deg); }
 .menu-toggle span { transition: transform .2s ease, opacity .2s ease; }
-.menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(4px) rotate(45deg); }
-.menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-4px) rotate(-45deg); }
+.menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(8px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-8px) rotate(-45deg); }
 @media(prefers-reduced-motion:reduce) { .page-loader,.reveal-on-scroll,.service-card,.project-card,.process-card,.testimonial-card,.button,.header-cta,.work-all,.faq-list details,.menu-toggle span { animation:none!important; transition:none!important; transform:none!important; } .reveal-on-scroll { opacity:1; } }
 @media(max-width:600px) {
   .legal-header { min-height: 78px; padding: 12px 22px; }
@@ -736,6 +737,50 @@ html { scroll-padding-top: 96px; }
 .site-header .navigation .nav-indicator { position: absolute; left: 0; top: 0; width: 0; height: 3px; border-radius: 5px; background: var(--blue); pointer-events: none; transition: left .32s cubic-bezier(.2,.7,.2,1), top .32s cubic-bezier(.2,.7,.2,1), width .32s cubic-bezier(.2,.7,.2,1); }
 @media(max-width:1100px) { .site-header .navigation .nav-indicator { display: none; } }
 @media(prefers-reduced-motion:reduce) { .site-header .navigation .nav-indicator { transition: none; } }
+
+/* FAQ accordion: animated plus turns into a minus, with a soft answer reveal. */
+.faq-list summary::after {
+  content: "";
+  position: absolute;
+  right: 27px;
+  top: 50%;
+  width: 16px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: translateY(-50%);
+  transition: background-color .22s ease;
+}
+.faq-list summary::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  right: 34px;
+  top: 50%;
+  width: 2px;
+  height: 16px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: translateY(-50%) scaleY(1);
+  transition: transform .24s cubic-bezier(.2,.7,.2,1), background-color .22s ease;
+}
+.faq-list details[open] summary::before { transform: translateY(-50%) scaleY(0); }
+.faq-list details[open] summary::after { background: #fff; }
+.faq-list details[open] summary::before { background: #fff; }
+.faq-list details[open] p { animation: faq-answer-in .28s ease both; }
+@keyframes faq-answer-in {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media(max-width:600px) {
+  .faq-list summary::after { right: 18px; }
+  .faq-list summary::before { right: 25px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .faq-list summary::before,
+  .faq-list summary::after,
+  .faq-list details[open] p { animation:none; transition:none; }
+}
 
 /* Stagger the three stats as their strip enters view */
 .stats-strip .stat { opacity: 0; transform: translateY(14px); }
