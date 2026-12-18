@@ -289,6 +289,63 @@ body.page-ready .page-loader {
   pointer-events: none;
 }
 /* Each card sticks a little lower so you see the stack */
+/* Keep both supplied section backgrounds visible instead of center-cropping them. */
+.hero {
+  background-image: url("./process-hero.png");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-position: center;
+}
+.cta {
+  background-image: url("./process-footer.png");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-position: center;
+}
+/* Mobile navigation opens from a compact, consistently styled menu button. */
+@media (max-width: 640px) {
+  .site-header { position: relative; z-index: 20; }
+  .site-header .nav { position: relative; flex-wrap: nowrap; justify-content: space-between; gap: 12px; }
+  .site-header .brand { flex: 0 0 auto; }
+  .site-header .menu-toggle {
+    display: grid;
+    place-items: center;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: 1px solid #dce5f4;
+    border-radius: 12px;
+    background: #fff;
+    color: var(--navy);
+    font: 600 23px/1 "DM Sans", sans-serif;
+    cursor: pointer;
+  }
+  .site-header .nav-links,
+  .site-header .nav-links.open {
+    position: absolute;
+    z-index: 30;
+    top: calc(100% + 10px);
+    right: 0;
+    left: auto;
+    display: none;
+    width: min(250px, calc(100vw - 32px));
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 2px;
+    margin: 0;
+    padding: 8px;
+    border: 1px solid #e4eaf5;
+    border-radius: 16px;
+    background: rgba(255,255,255,.98);
+    box-shadow: 0 16px 38px rgba(12,30,70,.16);
+  }
+  .site-header .nav-links.open { display: flex; }
+  .site-header .nav-links a { padding: 12px; border-radius: 9px; color: var(--ink); }
+  .site-header .nav-links a:hover,
+  .site-header .nav-links a:focus-visible { background: #f1f6ff; color: var(--blue); transform: none; }
+}
   </style>
 </head>
 <body>
