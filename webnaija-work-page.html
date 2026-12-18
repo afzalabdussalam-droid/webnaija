@@ -18,13 +18,15 @@
 </div>
       <div id="top">
           <section class="intro">
-          <nav class="top-nav wrap" aria-label="Main klnavigation">
+          <nav class="top-nav wrap" aria-label="Main navigation">
           <a class="brand" href="#top">Web<span>Lab</span></a>
-      <div class="nav-links">
+      <div class="nav-links" id="work-nav-links">
+            <a href="#work" aria-current="page">Work</a>
             <a href="./index.html">Home</a>
             <a href="./webnaija-process.html">Process</a>
+            <span class="nav-indicator" aria-hidden="true"></span>
       </div>
-      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="work-nav-links" aria-expanded="false"><span></span><span></span><span></span></button>
           </nav>
           <div class="wrap intro-grid">
           <div>
@@ -136,11 +138,39 @@
     menuToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
     mobileNav.classList.toggle('is-open', open);
   });
-  mobileNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+  mobileNav.addEventListener('click', event => {
+    if (!event.target.closest('a[href]')) return;
     mobileNav.classList.remove('is-open');
     menuToggle.setAttribute('aria-expanded', 'false');
     menuToggle.setAttribute('aria-label', 'Open navigation');
-  }));
+  });
+  document.addEventListener('click', event => {
+    if (!event.target.closest('.top-nav')) {
+      mobileNav.classList.remove('is-open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Open navigation');
+    }
+  });
+  const desktopNav = document.querySelector('.top-nav .nav-links');
+  const navIndicator = desktopNav.querySelector('.nav-indicator');
+  const desktopNavLinks = [...desktopNav.querySelectorAll('a')];
+  let activeDesktopLink = desktopNav.querySelector('[aria-current="page"]') || desktopNavLinks[0];
+  const moveDesktopIndicator = link => {
+    if (window.innerWidth <= 900 || !link || !navIndicator) return;
+    const navBox = desktopNav.getBoundingClientRect();
+    const linkBox = link.getBoundingClientRect();
+    navIndicator.style.left = `${linkBox.left - navBox.left}px`;
+    navIndicator.style.top = `${linkBox.bottom - navBox.top + 8}px`;
+    navIndicator.style.width = `${linkBox.width}px`;
+  };
+  desktopNavLinks.forEach(link => {
+    link.addEventListener('pointerenter', () => moveDesktopIndicator(link));
+    link.addEventListener('focus', () => moveDesktopIndicator(link));
+    link.addEventListener('click', () => { activeDesktopLink = link; moveDesktopIndicator(link); });
+  });
+  desktopNav.addEventListener('pointerleave', () => moveDesktopIndicator(activeDesktopLink));
+  window.addEventListener('resize', () => moveDesktopIndicator(activeDesktopLink));
+  window.requestAnimationFrame(() => moveDesktopIndicator(activeDesktopLink));
   const cards = document.querySelectorAll('.project-stack .project');
 
   function updateStack() {

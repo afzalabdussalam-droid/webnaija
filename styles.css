@@ -831,14 +831,14 @@ body.project-form-open { overflow: hidden; }
 .about-copy h2 { font-size: clamp(38px,3.6vw,54px); }
 .about-copy > p:not(.section-eyebrow) { margin: 18px 0 24px; }
 .about-highlights { display: grid; gap: 15px; margin: 0 0 27px; padding: 0; list-style: none; }
-.about-highlights li { display: grid; grid-template-columns: 66px 1fr; align-items: center; gap: 16px; }
+.about-highlights li { display: grid; grid-template-columns: minmax(0,1fr); align-items: start; gap: 0; min-width: 0; }
 .about-icon { display: grid; width: 66px; height: 66px; place-items: center; border-radius: 18px; color: var(--blue); background: #eaf2ff; }
 .about-icon svg { width: 39px; height: 39px; fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
 .about-highlights strong, .about-highlights small { display: block; }
 .about-highlights strong { margin-bottom: 3px; font-size: 19px; line-height: 1.2; }
 .about-highlights small { color: var(--muted); font-size: 15px; line-height: 1.4; }
 .about-copy .button { margin-top: 2px; }
-@media(max-width:900px) { .about-inner { grid-template-columns: .85fr 1.15fr; gap: 30px; } .about-visual { min-height: 500px; } .about-highlights li { grid-template-columns: 56px 1fr; gap: 12px; } .about-icon { width: 56px; height: 56px; border-radius: 15px; } .about-icon svg { width: 32px; height: 32px; } }
+@media(max-width:900px) { .about-inner { grid-template-columns: .85fr 1.15fr; gap: 30px; } .about-visual { min-height: 500px; } }
 @media(max-width:760px) { .hero { background-position: left top; background-size: auto 100%; } .about-section { padding: 44px 22px 52px; } .about-inner { grid-template-columns: 1fr; gap: 28px; } .about-visual { width: 100%; min-height: 0; aspect-ratio: 1.05; border-radius: 22px 92px 22px 22px; background-position: 32% 40%; } .about-copy h2 { font-size: clamp(36px,9vw,44px); } .about-highlights { gap: 13px; } }
 
 /* Lightweight, responsive homepage chat assistant */
@@ -1020,3 +1020,79 @@ body.page-ready.page-loader {
 }
 @media(max-width:600px) { .faq-list summary::after { right: 18px; } }
 @media(prefers-reduced-motion:reduce) { .faq-list details[open] summary::after { animation:none; } }
+
+/* Mobile navigation: one consistent, full-width-tap dropdown. */
+@media (max-width: 760px) {
+  .site-header { position: sticky; top: 0; z-index: 100; }
+  .site-header .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    position: relative;
+    z-index: 102;
+    padding: 0;
+    touch-action: manipulation;
+  }
+  .site-header .menu-toggle span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    flex: 0 0 2px;
+    transform-origin: center;
+    transition: transform .2s ease, opacity .2s ease;
+  }
+  .site-header .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(7px) rotate(45deg); }
+  .site-header .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .site-header .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-7px) rotate(-45deg); }
+  .site-header .navigation,
+  .site-header .navigation.is-open {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 16px;
+    left: auto;
+    z-index: 101;
+    display: none;
+    width: min(280px, calc(100vw - 32px));
+    height: auto;
+    margin: 0;
+    padding: 10px;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 2px;
+    text-align: left;
+    background: #fff;
+    border: 1px solid #e6eaf2;
+    border-radius: 16px;
+    box-shadow: 0 16px 38px rgba(16,32,75,.16);
+  }
+  .site-header .navigation.is-open { display: flex; }
+  .site-header .navigation a {
+    display: flex;
+    width: 100%;
+    min-height: 48px;
+    align-items: center;
+    padding: 12px;
+    border-radius: 9px;
+    touch-action: manipulation;
+  }
+  .site-header .navigation a:hover,
+  .site-header .navigation a:focus-visible { background: #f1f6ff; }
+  .site-header .navigation .nav-indicator { display: none; }
+}
+
+/* FAQ control smoothly flips between the closed plus and open minus. */
+.faq-list summary::after {
+  transition: transform .24s cubic-bezier(.2,.7,.2,1), color .18s ease;
+  animation: none;
+  transform: translateY(-50%) rotate(0deg);
+}
+.faq-list details[open] summary::after {
+  transform: translateY(-50%) rotate(180deg);
+  animation: none;
+}
+@media(prefers-reduced-motion:reduce) {
+  .faq-list summary::after { transition: none; }
+}
