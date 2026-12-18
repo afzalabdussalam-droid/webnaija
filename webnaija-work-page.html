@@ -24,7 +24,7 @@
             <a href="./index.html">Home</a>
             <a href="./webnaija-process.html">Process</a>
       </div>
-      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
           </nav>
           <div class="wrap intro-grid">
           <div>
@@ -134,14 +134,12 @@
     const open = menuToggle.getAttribute('aria-expanded') !== 'true';
     menuToggle.setAttribute('aria-expanded', String(open));
     menuToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-    menuToggle.textContent = open ? '×' : '☰';
     mobileNav.classList.toggle('is-open', open);
   });
   mobileNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
     mobileNav.classList.remove('is-open');
     menuToggle.setAttribute('aria-expanded', 'false');
     menuToggle.setAttribute('aria-label', 'Open navigation');
-    menuToggle.textContent = '☰';
   }));
   const cards = document.querySelectorAll('.project-stack .project');
 

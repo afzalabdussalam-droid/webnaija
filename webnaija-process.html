@@ -318,9 +318,12 @@ body.page-ready .page-loader {
     border-radius: 12px;
     background: #fff;
     color: var(--navy);
-    font: 600 23px/1 "DM Sans", sans-serif;
     cursor: pointer;
   }
+  .site-header .menu-toggle span { display:block; width:19px; height:2px; border-radius:5px; background:var(--navy); transition:transform .2s ease, opacity .2s ease; }
+  .site-header .menu-toggle[aria-expanded="true"] span:first-child { transform:translateY(8px) rotate(45deg); }
+  .site-header .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity:0; }
+  .site-header .menu-toggle[aria-expanded="true"] span:last-child { transform:translateY(-8px) rotate(-45deg); }
   .site-header .nav-links,
   .site-header .nav-links.open {
     position: absolute;
@@ -363,7 +366,7 @@ body.page-ready .page-loader {
         <a href="./webnaija-work-page.html">work</a>
         <a href="./index.html">home</a>
       </nav>
-      <button class="menu-toggle" type="button" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <button class="menu-toggle" type="button" id="menuToggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </header>
 
@@ -551,12 +554,12 @@ body.page-ready .page-loader {
     toggle.addEventListener('click', () => {
       const open = links.classList.toggle('open');
       toggle.setAttribute('aria-expanded', String(open));
-      toggle.textContent = open ? '×' : '☰';
+      toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
     });
     links.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
       links.classList.remove('open');
       toggle.setAttribute('aria-expanded', 'false');
-      toggle.textContent = '☰';
+      toggle.setAttribute('aria-label', 'Open navigation');
     }));
     document.getElementById('year').textContent = new Date().getFullYear();
   window.addEventListener('load', () => {
