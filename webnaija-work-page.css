@@ -100,6 +100,8 @@ body{background:#fff;color:var(--ink)}
 
 /* Standard horizontal page navigation with the shared motion treatment. */
 .top-nav{animation:work-nav-enter .65s cubic-bezier(.2,.7,.2,1) both}
+.top-nav .brand{color:#080d28}
+.top-nav .brand span{color:#0754f8}
 @keyframes work-nav-enter{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:translateY(0)}}
 .top-nav .nav-links{align-items:center}
 .top-nav .nav-links a{position:relative;transition:color .2s ease,transform .2s ease}
@@ -109,12 +111,92 @@ body{background:#fff;color:var(--ink)}
 @media(prefers-reduced-motion:reduce){.top-nav{animation:none}.top-nav .nav-links a,.top-nav .nav-links a:after{transition:none}}
 @media(max-width:800px){.top-nav{height:auto;min-height:78px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap;gap:10px 16px}.top-nav .brand{font-size:26px}.top-nav .nav-links{display:flex;flex:1 0 100%;justify-content:flex-start;gap:4px;flex-wrap:wrap}.top-nav .nav-links a{padding:9px 12px;font-size:14px}.top-nav .nav-links a:after{left:12px;right:12px;bottom:3px}.intro{min-height:0;padding:0 0 60px;background-position:62% center}.intro-grid{padding-top:54px}.intro h1{font-size:clamp(42px,8vw,62px)}.project-stack{padding-bottom:30px}.project-stack .project{position:relative;top:auto!important;transform:none!important}.contact{min-height:440px;background-size:cover}}
 @media(max-width:480px){.wrap{padding-left:18px;padding-right:18px}.top-nav{align-items:center}.top-nav .nav-links{gap:0}.top-nav .nav-links a{padding:9px 10px;font-size:13px}.intro-grid{padding:46px 18px 0}.intro h1{font-size:clamp(39px,10vw,50px)}.hero-actions,.project-actions{gap:10px}.hero-primary,.hero-secondary,.project-primary,.project-secondary{min-height:54px;min-width:0;padding:0 17px;font-size:14px}.project-stack .project{border-radius:18px}.contact-inner{padding:0 18px}}
+@media(max-width:760px){.top-nav{height:auto;min-height:76px;flex-wrap:wrap;align-content:center;gap:4px 12px;padding-top:10px;padding-bottom:10px}.top-nav .brand{font-size:25px;white-space:nowrap}.top-nav .nav-links{display:flex!important;position:static;flex:1 1 100%;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:2px 16px;padding:4px 0 0}.top-nav .nav-links a{display:inline-flex;padding:9px 2px;font-size:13px}.top-nav .nav-links a:after{left:0;right:0;bottom:2px}.top-nav .nav-links .active{background:transparent;border-radius:0}.top-nav .nav-links .active:after{transform:scaleX(1)}.intro{padding-top:0}.intro-grid{padding-top:46px}}
 
 /* Each card sticks a little lower so you see the stack */
 .project-stack .project:nth-child(1) { top: 24px; z-index: 1; }
 .project-stack .project:nth-child(2) { top: 48px; z-index: 2; }
 .project-stack .project:nth-child(3) { top: 72px; z-index: 3; }
 .project-stack .project:nth-child(4) { top: 96px; z-index: 4; }
+
+/* Mobile work page: keep the navigation on one clear row and align project copy. */
+@media (max-width: 760px) {
+  .top-nav {
+    min-height: 68px;
+    height: auto;
+    padding: 10px 18px;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .top-nav .brand {
+    flex: 0 0 auto;
+    font-size: 23px;
+  }
+  .top-nav .nav-links {
+    display: flex !important;
+    flex: 0 1 auto;
+    width: auto;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    gap: clamp(10px, 3vw, 18px);
+    padding: 0;
+    white-space: nowrap;
+  }
+  .top-nav .nav-links a {
+    padding: 10px 0;
+    font-size: 13px;
+  }
+  .top-nav .nav-links a:after {
+    left: 0;
+    right: 0;
+    bottom: 3px;
+  }
+
+  .work .wrap { padding-left: 20px; padding-right: 20px; }
+  .section-head { text-align: left; margin-bottom: 28px; }
+  .section-head h2 { text-align: left; }
+  .section-head p { max-width: 100%; text-align: left; margin: 14px 0 0; }
+  .project-stack { gap: 18px; padding-bottom: 28px; }
+  .project-stack .project,
+  .project-stack .project + .project {
+    position: relative;
+    top: auto !important;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 0 0 20px;
+    margin: 0;
+    overflow: hidden;
+    text-align: left;
+  }
+  .project-stack .project .shot { order: 0; width: 100%; margin: 0; }
+  .project-stack .project .project-copy {
+    order: 1;
+    width: 100%;
+    min-width: 0;
+    padding: 20px 20px 0;
+    text-align: left;
+  }
+  .project-stack .project-copy > div { width: 100%; }
+  .project-stack .project .number,
+  .project-stack .project h3,
+  .project-stack .project .meta,
+  .project-stack .project p { text-align: left; }
+  .project-stack .project h3 { margin: 13px 0 10px; font-size: clamp(30px, 8vw, 36px); }
+  .project-stack .project .meta { margin: 0 0 16px; line-height: 1.5; }
+  .project-stack .project p { margin: 0 0 18px; }
+}
+
+@media (max-width: 380px) {
+  .top-nav { padding-left: 14px; padding-right: 14px; gap: 8px; }
+  .top-nav .brand { font-size: 21px; }
+  .top-nav .nav-links { gap: 10px; }
+  .top-nav .nav-links a { font-size: 12px; }
+  .work .wrap { padding-left: 16px; padding-right: 16px; }
+  .project-stack .project .project-copy { padding: 18px 16px 0; }
+}
 
 @media (max-width: 760px) {
   .project-stack { gap: 20px; }

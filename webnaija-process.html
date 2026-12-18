@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f4f8ff">
-  <meta name="description" content="Discover how WebNaija works with you to plan, design, build and launch your website.">
-  <title>Our Process | WebNaija</title>
+  <meta name="description" content="Discover how WebLab works with you to plan, design, build and launch your website.">
+  <title>Our Process | WebLab</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -157,12 +157,15 @@
     @media (max-width: 640px) {
       .container { width:min(100% - 32px, 540px); }
       .site-header { width:100%; margin:0; padding:10.5px 16px; }
-      .nav-links { display:none; position:absolute; z-index:10; top:68px; left:16px; right:16px; padding:20px; flex-direction:column; align-items:flex-start; gap:18px; border:1px solid var(--line); border-radius:16px; background:#fff; box-shadow:var(--shadow); }
+      .brand { font-size:22px; }
+      .nav { row-gap:4px; }
+      .nav-links { display:flex; position:static; z-index:auto; flex:1 1 100%; padding:8px 0 0; flex-direction:row; align-items:center; justify-content:flex-end; gap:18px; border:0; border-radius:0; background:transparent; box-shadow:none; }
+      .nav-links a { color:var(--ink); font-size:13px; }
+      .nav-links a::after { bottom:-4px; }
       .nav-links.open { display:flex; }
-      .nav-cta { display:none; }
-      .menu-toggle { display:block; }
+      .nav-cta, .menu-toggle { display:none; }
       .hero-wrap { width:100%; padding:12px 0 23px; }
-      .hero { display:flex; flex-direction:column; align-items:stretch; gap:0; padding:34px 25px 45px; border-radius:24px; min-height:520px; background-position:58% center; }
+      .hero { display:flex; flex-direction:column; align-items:stretch; gap:0; padding:34px 25px 45px; border-radius:24px; min-height:520px; background-image:url('./process-hero.png'); background-size:cover; background-position:72% center; }
       h1 { font-size:clamp(39px,11vw,52px); letter-spacing:-2.6px; margin-top:16px; }
       .hero-copy > p { font-size:15px; line-height:1.75; }
       .hero-visual { margin:0 4px 12px; padding:0 7px 14px; }
@@ -199,6 +202,7 @@
       .cta { width:auto; padding:40px 22px; margin:0 0 12px; border-radius:24px; }
       .cta h2 { font-size:31px; }
       .footer-inner { flex-direction:column; align-items:flex-start; }
+      .nav { flex-wrap:wrap; row-gap:2px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior:auto; }
@@ -220,7 +224,7 @@
       .timeline { margin-bottom:15px; }
       .cta { margin-bottom:12px; }
     }
-    /* WebNaija loader - typing </> LOOP */
+    /* WebLab loader - typing </> LOOP */
 .page-loader {
   position: fixed;
   inset: 0;
@@ -297,7 +301,7 @@ body.page-ready .page-loader {
 </div>
   <header class="site-header">
     <div class="container nav">
-      <a class="brand" href="#" aria-label="WebNaija home">web<span>naija</span>.</a>
+      <a class="brand" href="#" aria-label="WebLab home">Web<span>Lab</span></a>
       <nav class="nav-links" id="navLinks" aria-label="Main navigation">
         <a href="./webnaija-work-page.html">work</a>
         <a href="./index.html">home</a>
@@ -329,7 +333,7 @@ body.page-ready .page-loader {
       <p class="section-lead">A successful website takes collaboration. I'll take care of the strategy, design and development; you'll bring the insight, content and feedback that make it yours.</p>
     </section>
 
-    <section class="process container" aria-label="The four stages of the WebNaija process">
+    <section class="process container" aria-label="The four stages of the WebLab process">
       <article class="stage">
         <div class="stage-index"><span class="number">01</span><small>DISCOVER</small></div>
         <div class="stage-content">
@@ -478,8 +482,8 @@ body.page-ready .page-loader {
 
   <footer>
     <div class="container footer-inner">
-      <a class="footer-brand" href="#">web<span>naija</span>.</a>
-      <span>© <span id="year"></span> WebNaija. Built with purpose.</span>
+      <a class="footer-brand" href="#">Web<span>Lab</span></a>
+      <span>© <span id="year"></span> WebLab. Built with purpose.</span>
       <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Back to top ↑</a>
     </div>
   </footer>
